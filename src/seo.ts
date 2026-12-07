@@ -2,7 +2,7 @@ export const siteUrl = "https://darmowy-pasjans-online.pl";
 
 export const pageSeo = {
   "/": {
-    title: "Darmowy pasjans online – graj",
+    title: "Darmowy Pasjans Online – graj",
     description:
       "Darmowy pasjans online w przeglądarce, bez rejestracji i pobierania. Poznaj zasady Klondike, sprawdź wskazówki i zagraj na telefonie lub komputerze bez opłat.",
   },
