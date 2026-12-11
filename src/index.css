@@ -39,13 +39,12 @@ body {
 .board {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
   padding: var(--gap);
   gap: var(--gap);
   max-width: 700px;
   margin: 0 auto;
-  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -109,9 +108,8 @@ body {
 
 .game-page .board,
 .game-loading {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 420px;
+  min-height: max(420px, 100vh);
+  min-height: max(420px, 100dvh);
 }
 
 .game-help a {
@@ -681,9 +679,6 @@ body {
   display: flex;
   gap: var(--gap);
   flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .tableau-pile {

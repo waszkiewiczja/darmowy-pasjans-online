@@ -13,6 +13,9 @@ import {
 import { CardView, EmptyPile } from "./CardView";
 import { useDragAndDrop } from "./useDragAndDrop";
 
+const getCardOffset = (index: number, faceUp: boolean) =>
+  index * (faceUp ? 28 : 12);
+
 export default function Board() {
   const [game, setGame] = useState<GameState>(createGame);
   const [selectedCard, setSelectedCard] = useState<DragItem | null>(null);
@@ -274,6 +277,13 @@ export default function Board() {
             className="tableau-pile"
             data-drop-type="tableau"
             data-drop-index={ti}
+            style={{
+              minHeight: `calc(var(--card-height) + ${pile.reduce(
+                (max, card, ci) =>
+                  Math.max(max, getCardOffset(ci, card.faceUp)),
+                0,
+              )}px)`,
+            }}
           >
             {pile.length === 0 ? (
               <EmptyPile
@@ -286,7 +296,7 @@ export default function Board() {
                 <CardView
                   key={card.id}
                   card={card}
-                  style={{ top: `${ci * (card.faceUp ? 28 : 12)}px` }}
+                  style={{ top: `${getCardOffset(ci, card.faceUp)}px` }}
                   className={`tableau-card ${isSelected(card.id) ? "selected" : ""}`}
                   onClick={() => {
                     if (card.faceUp) {
